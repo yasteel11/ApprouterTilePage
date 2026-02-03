@@ -1,0 +1,35 @@
+{
+  "xsappname": "mycap",
+  "tenant-mode": "dedicated",
+  "description": "Security profile for mycap application",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Employee",
+      "description": "Employee access"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Employee",
+      "description": "Employee Role",
+      "scope-references": [
+        "$XSAPPNAME.Employee"
+      ]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "mycap-Employee",
+      "description": "Employee Role Collection",
+      "role-template-references": [
+        "$XSAPPNAME.Employee"
+      ]
+    }
+  ],
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://*.cfapps.*.us10-001.hana.ondemand.com/**"
+    ]
+  }
+}
